@@ -24,6 +24,30 @@
           "value": "本题要求判断非空骨架能否配合空洞分割，使维数提升的渐近系数达到一。怀特在命题八点二中给出达到这一门槛的构造所须满足的支撑集分割条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The incidence condition excludes the zero-dimensional nonempty skeleton. A patch family can be empty exactly when the hole set is empty for a valid witness. Empty skeletons are excluded because the coefficient would be undefined at equality.",
+        "correspondence": {
+          "conclusion": "The positive proposition is existence of an admissible dimension, skeleton and patch partition whose combined number of boxes equals two to the power of the chosen dimension.",
+          "correspondence": "The two filters compute precisely the two incidence counts. The disjunction encodes the partition property and the required skeleton multiplicities. The final natural-number equality compares the two cardinalities with the stated threshold.",
+          "definitions": "The three-letter cube, excluded-letter word boxes, proper mask boxes and the pointwise counts reproduce the definitions in Sections One and Eight.",
+          "hypotheses": "The nonempty word set uses distinct words. Each patch side contains one or two letters. The chosen patches partition the points with zero skeleton multiplicity, and every other point has skeleton multiplicity two.",
+          "reviewer": "site-review-r62tXYRydSLE9-czonUpZk9IXnQacyx3A_YId5SL3T4",
+          "scope": "The question is about the nonempty skeleton constructions of Section Eight under the coefficient-one objective of Remark Eight dot Three. The all-dimensional exact double-cover lower bound and its dimension-six instance have separate statements.",
+          "source_statement": "Patrick White asks in Remark Eight dot Three whether any skeleton construction reaches the partition threshold. The definition of the construction and its lift coefficient are on the preceding page."
+        },
+        "dependencies": "The target imports Mathlib and defines both pointwise counts locally. White’s proper box definition and Section Eight motivate the clauses. The partition theorem and the fixed six-dimensional theorem provide context.",
+        "domains": "Dimensions are natural numbers. Words and points are functions from the finite coordinate type to the three-letter type. Masks are finite families of finite coordinate sides.",
+        "evidence": {
+          "audit_sha256": "e544e539dd0549c06891dd52fb4c46ace7f16bbe45946d1767fddc2d968cdffe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "77d9f5029905dbb24d0e09955145d17a1e8f97bb8536139c89cbfd77236e471a"
+        },
+        "nonvacuity": "A proof must exhibit witnesses satisfying pointwise multiplicity and the threshold simultaneously. A disproof must rule out every such choice of dimension and finite families under these conditions.",
+        "preparer": "site-publication-1053f3994c2a40ff31d59dbab52109650503e0d5",
+        "reviewer": "site-review-r62tXYRydSLE9-czonUpZk9IXnQacyx3A_YId5SL3T4",
+        "source_sha256": "a42295cc81fccc82b7aa2d06633aa573634aee864f5f68d6c614d059bef6d8a6",
+        "target_digest": "ec90b5ff13a20dad27cfab79d78a06dd97a8acd79376c88f7fcdfc8a216f961c"
+      },
       "source": {
         "authors": [
           "Patrick White"
@@ -34,7 +58,7 @@
         "revision": "1053f3994c2a40ff31d59dbab52109650503e0d5",
         "sha256": "a42295cc81fccc82b7aa2d06633aa573634aee864f5f68d6c614d059bef6d8a6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec90b5ff13a20dad27cfab79d78a06dd97a8acd79376c88f7fcdfc8a216f961c"
     }
   }
