@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a dimension $j$ and a skeleton construction with $S$ all-pair boxes and $c$ patch boxes for which $S+c=2^j$? A positive answer should exhibit the skeleton words and a partition of the uncovered points. A negative answer should rule out this equality in every dimension under the stated conditions.",
+      "id": "dimension-alphabet-and-witnesses",
+      "lean_fragment": "∃ (j : ℕ) (words : Finset (Fin j → Fin 3))\n    (masks : Finset (Fin j → Finset (Fin 3))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The skeleton is required to be nonempty because the lift coefficient in the remark would otherwise be undefined at the proposed equality.",
+      "id": "nonempty-skeleton",
+      "lean_fragment": "words.Nonempty ∧\n      (∀ box ∈ masks, ∀ i : Fin j, (box i).card = 1 ∨ (box i).card = 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $t\\in T$ determines the box $A_t=\\prod_{i=1}^j([3]\\setminus\\{t_i\\})$, whose coordinate sides all have size two.",
+      "id": "skeleton-box-membership",
+      "lean_fragment": "let skeletonCount := fun x : Fin j → Fin 3 =>\n      (words.filter (fun t => ∀ i : Fin j, x i ≠ t i)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $x\\in[3]^j$, the number $N(x)=|\\{t\\in T:x\\in A_t\\}|$ must be either zero or two.",
+      "id": "skeleton-coverage",
+      "lean_fragment": "(∀ x : Fin j → Fin 3,\n        (skeletonCount x = 0 ∧ maskCount x = 1) ∨\n        (skeletonCount x = 2 ∧ maskCount x = 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each patch box is a product of nonempty proper subsets of $[3]$, one per coordinate.",
+      "id": "proper-patch-boxes",
+      "lean_fragment": "(∀ box ∈ masks, ∀ i : Fin j, (box i).card = 1 ∨ (box i).card = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $c$ patch boxes partition the hole set $H=\\{x\\in[3]^j:N(x)=0\\}$. Each patch box is a product of nonempty proper subsets of $[3]$, one per coordinate. Thus every point of $H$ belongs to exactly one patch box, and every point with $N(x)=2$ belongs to zero patch boxes.",
+      "id": "partition-of-holes",
+      "lean_fragment": "(∀ x : Fin j → Fin 3,\n        (skeletonCount x = 0 ∧ maskCount x = 1) ∨\n        (skeletonCount x = 2 ∧ maskCount x = 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a dimension $j$ and a skeleton construction with $S$ all-pair boxes and $c$ patch boxes for which $S+c=2^j$? A positive answer should exhibit the skeleton words and a partition of the uncovered points. A negative answer should rule out this equality in every dimension under the stated conditions.",
+      "id": "threshold-equality",
+      "lean_fragment": "words.card + masks.card = 2 ^ j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1053f3994c2a40ff31d59dbab52109650503e0d5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition asks for a dimension, a nonempty set of excluded-letter words and a partition of its uncovered points by proper boxes. It states the exact combined box count and makes the pointwise coverage requirements explicit.",
+      "credit": "Patrick White posed the construction question in Remark Eight dot Three and proved partial results in Section Eight. The necessary condition on the support uses the partition theorem of Noga Alon, Tom Bohman, Ron Holzman and Daniel J. Kleitman.",
+      "motivation": "White’s dimension lift turns a skeleton of two-element sides and a partition of its holes into bounds for ternary double covers. The question asks whether the combined number of boxes can attain the partition threshold and make the lift coefficient equal to one.",
+      "statement": "Does there exist a dimension $j$ and a skeleton construction with $S$ all-pair boxes and $c$ patch boxes for which $S+c=2^j$? A positive answer should exhibit the skeleton words and a partition of the uncovered points. A negative answer should rule out this equality in every dimension under the stated conditions.",
+      "title": "Can a Ternary Skeleton Construction Meet the Partition Threshold?"
+    },
+    "zh": {
+      "contribution": "Lean 命题量化维数、非空的排除字母词集，以及用真子盒分割未覆盖点的方案。命题明确给出逐点覆盖重数和总盒数的精确要求。",
+      "credit": "帕特里克·怀特在评注八点三提出这个构造问题，并在第八节证明部分结果。支撑集所须满足的必要条件用到了诺加·阿隆、汤姆·博曼、罗恩·霍尔兹曼和丹尼尔·克莱特曼的分割定理。",
+      "motivation": "怀特用每条边都有两个元素的骨架盒及空洞分割来提升维数，从而得到三元立方体二重覆盖的上界。本题问总盒数能否达到分割门槛，使提升系数等于一。",
+      "statement": "是否存在某个维数 $j$ 和一个由 $S$ 个全二元边骨架盒与 $c$ 个补盒组成的构造，使 $S+c=2^j$？肯定回答需给出骨架词集和未覆盖点的分割。否定回答需在所列条件下排除所有维数中的这一等式。",
+      "title": "三元骨架加补盒构造能否达到分割门槛"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012756-E110-TernarySkeletonConstructionMeetsThePartitionThreshold",
+  "review_scope": {
+    "boundary_cases": "The incidence condition excludes the zero-dimensional nonempty skeleton. A patch family can be empty exactly when the hole set is empty for a valid witness. Empty skeletons are excluded because the coefficient would be undefined at equality.",
+    "correspondence": {
+      "conclusion": "The positive proposition is existence of an admissible dimension, skeleton and patch partition whose combined number of boxes equals two to the power of the chosen dimension.",
+      "correspondence": "The two filters compute precisely the two incidence counts. The disjunction encodes the partition property and the required skeleton multiplicities. The final natural-number equality compares the two cardinalities with the stated threshold.",
+      "definitions": "The three-letter cube, excluded-letter word boxes, proper mask boxes and the pointwise counts reproduce the definitions in Sections One and Eight.",
+      "hypotheses": "The nonempty word set uses distinct words. Each patch side contains one or two letters. The chosen patches partition the points with zero skeleton multiplicity, and every other point has skeleton multiplicity two.",
+      "reviewer": "site-review-r62tXYRydSLE9-czonUpZk9IXnQacyx3A_YId5SL3T4",
+      "scope": "The question is about the nonempty skeleton constructions of Section Eight under the coefficient-one objective of Remark Eight dot Three. The all-dimensional exact double-cover lower bound and its dimension-six instance have separate statements.",
+      "source_statement": "Patrick White asks in Remark Eight dot Three whether any skeleton construction reaches the partition threshold. The definition of the construction and its lift coefficient are on the preceding page."
+    },
+    "dependencies": "The target imports Mathlib and defines both pointwise counts locally. White’s proper box definition and Section Eight motivate the clauses. The partition theorem and the fixed six-dimensional theorem provide context.",
+    "domains": "Dimensions are natural numbers. Words and points are functions from the finite coordinate type to the three-letter type. Masks are finite families of finite coordinate sides.",
+    "nonvacuity": "A proof must exhibit witnesses satisfying pointwise multiplicity and the threshold simultaneously. A disproof must rule out every such choice of dimension and finite families under these conditions.",
+    "preparer": "site-publication-1053f3994c2a40ff31d59dbab52109650503e0d5",
+    "reviewer": "site-review-r62tXYRydSLE9-czonUpZk9IXnQacyx3A_YId5SL3T4",
+    "source_sha256": "a42295cc81fccc82b7aa2d06633aa573634aee864f5f68d6c614d059bef6d8a6",
+    "target_digest": "ec90b5ff13a20dad27cfab79d78a06dd97a8acd79376c88f7fcdfc8a216f961c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Patrick White"
+    ],
+    "locator": "Section Eight, page eight, definition of a skeleton construction, and page nine, Remark Eight dot Three, the threshold equality.",
+    "path": "README.md",
+    "prior_credit": "Patrick White posed the skeleton construction question and proved partial bounds in Section Eight. Proposition Eight dot Two applies the partition bound of Noga Alon, Tom Bohman, Ron Holzman and Daniel J. Kleitman.",
+    "revision": "1053f3994c2a40ff31d59dbab52109650503e0d5",
+    "sha256": "a42295cc81fccc82b7aa2d06633aa573634aee864f5f68d6c614d059bef6d8a6"
+  },
+  "source_digest": "a42295cc81fccc82b7aa2d06633aa573634aee864f5f68d6c614d059bef6d8a6",
+  "sources": {
+    "README.md": {
+      "sha256": "a42295cc81fccc82b7aa2d06633aa573634aee864f5f68d6c614d059bef6d8a6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (j : ℕ) (words : Finset (Fin j → Fin 3))\n    (masks : Finset (Fin j → Finset (Fin 3))),\n    let skeletonCount := fun x : Fin j → Fin 3 =>\n      (words.filter (fun t => ∀ i : Fin j, x i ≠ t i)).card\n    let maskCount := fun x : Fin j → Fin 3 =>\n      (masks.filter (fun box => ∀ i : Fin j, x i ∈ box i)).card\n    words.Nonempty ∧\n      (∀ box ∈ masks, ∀ i : Fin j, (box i).card = 1 ∨ (box i).card = 2) ∧\n      (∀ x : Fin j → Fin 3,\n        (skeletonCount x = 0 ∧ maskCount x = 1) ∨\n        (skeletonCount x = 2 ∧ maskCount x = 0)) ∧\n      words.card + masks.card = 2 ^ j\n",
+    "state": "preparing",
+    "target_digest": "ec90b5ff13a20dad27cfab79d78a06dd97a8acd79376c88f7fcdfc8a216f961c"
+  },
+  "target_id": "proposition"
+}

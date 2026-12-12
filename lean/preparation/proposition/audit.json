@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In dimension zero the cube has one point and there is only one word. The required nonempty set then covers that point once, so it fails the incidence condition.",
+      "clause": "dimension-alphabet-and-witnesses",
+      "conclusion": "A yes answer supplies the witnesses. Proving the negation would exclude every admissible pair of witnesses in every dimension.",
+      "definitions": "Fin j indexes the coordinate positions and Fin 3 has exactly the three letters of White’s alphabet.",
+      "dependencies": "The finite types and Finset come from Mathlib. The target explicitly defines the relevant counts from those finite sets.",
+      "hypotheses": "Both witnesses share a single dimension. The later conjuncts impose nonemptiness, properness and pointwise incidence.",
+      "nonvacuity": "An arbitrary dimension and two arbitrary families are insufficient. The predicate still requires all the pointwise and numerical constraints.",
+      "quantifiers": "One dimension, one finite set of words and one finite set of patch boxes are jointly existentially quantified.",
+      "scope_and_credit": "White asks for some skeleton construction in Remark Eight dot Three, and Section Eight describes the two kinds of witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty skeleton the holes are the whole cube. Taking the product of a two-cell partition in each coordinate gives the required total but makes the lift coefficient zero divided by zero.",
+      "clause": "nonempty-skeleton",
+      "conclusion": "At the requested equality the denominator of White’s coefficient equals the skeleton size. A nonempty skeleton makes the coefficient defined and equal to one.",
+      "definitions": "The number of skeleton boxes is the cardinality of the word set. Finset implements White’s use of a set of words.",
+      "dependencies": "The interpretation uses the printed coefficient in Section Eight and the objective stated in Remark Eight dot Three.",
+      "hypotheses": "Lean states nonemptiness directly and the manuscript explains it by the lift coefficient in the question.",
+      "nonvacuity": "This condition rules out the empty-family construction and leaves the existence of a genuine lifting skeleton to be determined.",
+      "quantifiers": "The selected set of skeleton words must contain at least one member in the chosen dimension.",
+      "scope_and_credit": "The paper’s definition sentence leaves nonemptiness implicit. The frozen manuscript follows the explicit objective of White’s remark and states the restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty coordinate index the universal predicate is vacuous. The later nonempty and incidence conditions still exclude a zero-dimensional witness.",
+      "clause": "skeleton-box-membership",
+      "conclusion": "The filter counts exactly the skeleton boxes containing the point, as the printed product and containment definition require.",
+      "definitions": "Different letters at every coordinate express membership in the product of the two-element complements.",
+      "dependencies": "The translation uses finite filtering and cardinality. The complement is represented by the coordinate inequality.",
+      "hypotheses": "The letter set has three elements, the word assigns one omitted letter per coordinate, and different words occur once.",
+      "nonvacuity": "In positive dimension every such product has a point, and the omitted letters recover the word from its box.",
+      "quantifiers": "For every chosen point, the filter tests each selected word across every coordinate of the ambient dimension.",
+      "scope_and_credit": "The excluded-letter description and the restriction to all-pair boxes belong to White’s Section Eight definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A hole-free witness must put every point in the branch of skeleton count two and use an empty patch family.",
+      "clause": "skeleton-coverage",
+      "conclusion": "The points of skeleton count two constitute the support and the zero-count points constitute its complement.",
+      "definitions": "The skeleton count is the number of selected distinct words whose omitted-coordinate box contains the point.",
+      "dependencies": "The cardinality computed by the preceding filter is paired with the patch count inside the same universal statement.",
+      "hypotheses": "Every point has either zero or two skeleton occurrences. A point with one occurrence or at least three violates the disjunction.",
+      "nonvacuity": "Nonemptiness makes the support inhabited because every selected skeleton box contains a point of the finite product.",
+      "quantifiers": "The incidence disjunction is required separately for every ternary point in the chosen dimension.",
+      "scope_and_credit": "White states the zero-or-two condition in Section Eight on page eight. This condition describes coverage on the skeleton support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton sides and two-element sides are both allowed. An empty patch family satisfies this local condition and is governed by the pointwise partition.",
+      "clause": "proper-patch-boxes",
+      "conclusion": "Every selected patch is a proper sub-box in White’s sense, with ambient membership determined by all sides.",
+      "definitions": "A box is represented by its family of finite coordinate subsets of the ternary alphabet.",
+      "dependencies": "This uses the fixed cardinality of Fin 3 and the ordinary coordinate product definition of a proper sub-box.",
+      "hypotheses": "Each side has cardinality one or two, which is equivalent to being a nonempty proper subset of a three-element set.",
+      "nonvacuity": "The side condition gives a nonempty Cartesian product for every selected patch, so an empty patch cannot pad the count.",
+      "quantifiers": "The condition applies to every selected patch box and each of its coordinate sides.",
+      "scope_and_credit": "White gives the proper sub-box definition in Section One and calls for proper mask boxes in Section Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If there are no holes an empty patch family is allowed. A hole requires a patch and each nonempty patch must lie in the holes.",
+      "clause": "partition-of-holes",
+      "conclusion": "The patch products have union exactly the hole set and are pairwise disjoint, yielding the requested partition.",
+      "definitions": "The mask filter tests coordinate membership in a box and counts those boxes whose full products contain the point.",
+      "dependencies": "The explicit maskCount definition and the side-size condition give the usual meaning of partition by proper boxes.",
+      "hypotheses": "The zero skeleton branch requires exactly one patch and the two skeleton branch requires zero patches.",
+      "nonvacuity": "Since every patch has a point, duplicating a patch would create multiplicity two at one of its points, so a set suffices to represent a partition.",
+      "quantifiers": "Every point is checked for both skeleton multiplicity and patch multiplicity in the same disjunction.",
+      "scope_and_credit": "The partition of holes by proper masks is part of White’s Section Eight definition. Proposition Eight dot Two gives a necessary support condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero dimension the incidence condition already rules out witnesses. When the patch family is empty its count is zero and the same equality applies.",
+      "clause": "threshold-equality",
+      "conclusion": "Their sum must be exactly two to the power of the dimension, as asked in Remark Eight dot Three.",
+      "definitions": "The first cardinality counts all-pair skeleton boxes and the second counts the boxes of the hole partition.",
+      "dependencies": "The equality is in natural numbers. The ratio motivates the equation and its positive denominator is secured by the nonemptiness conjunct.",
+      "hypotheses": "The two cardinalities are taken after requiring the side conditions and the pointwise incidence disjunction.",
+      "nonvacuity": "For a nonempty skeleton this equality gives a positive denominator equal to the skeleton count in the lift coefficient.",
+      "quantifiers": "The equality is imposed on the same two finite witnesses chosen at the existential dimension.",
+      "scope_and_credit": "The equality belongs to White’s construction question in Remark Eight dot Three. The fixed Trureturing theorem concerns only a lower bound for complete six-dimensional double covers.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "77d9f5029905dbb24d0e09955145d17a1e8f97bb8536139c89cbfd77236e471a",
+  "repository": "lean4human/L4H-20261212-012756-E110-TernarySkeletonConstructionMeetsThePartitionThreshold",
+  "reviewer_operation": "site-review-r62tXYRydSLE9-czonUpZk9IXnQacyx3A_YId5SL3T4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages one and eight of White’s versioned preprint give proper sub-boxes, all-pair word boxes, the zero-or-two incidence rule and the partition of holes. The seven clauses account for all of them, for the existential and equality in Remark Eight dot Three on page nine, and for the explicit nonemptiness justified by the coefficient being defined at equality. The paper’s partial results are contextual evidence for this open question.",
+  "source_digest": "a42295cc81fccc82b7aa2d06633aa573634aee864f5f68d6c614d059bef6d8a6",
+  "target_id": "proposition"
+}
