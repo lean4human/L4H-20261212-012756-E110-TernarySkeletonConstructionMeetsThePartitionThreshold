@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-012756-E110-TernarySkeletonConstructionMeetsThePartitionThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a dimension $j$ and a skeleton construction with $S$ all-pair boxes and $c$ patch boxes for which $S+c=2^j$? A positive answer should exhibit the skeleton words and a partition of the uncovered points. A negative answer should rule out this equality in every dimension under the stated conditions.",
+          "title": "Can a Ternary Skeleton Construction Meet the Partition Threshold?",
+          "value": "The question asks whether a nonempty skeleton and a partition of its holes can make the lift coefficient equal to one. The support partition condition in White’s proposition constrains any construction that attains the threshold."
+        },
+        "zh": {
+          "statement": "是否存在某个维数 $j$ 和一个由 $S$ 个全二元边骨架盒与 $c$ 个补盒组成的构造，使 $S+c=2^j$？肯定回答需给出骨架词集和未覆盖点的分割。否定回答需在所列条件下排除所有维数中的这一等式。",
+          "title": "三元骨架加补盒构造能否达到分割门槛",
+          "value": "本题要求判断非空骨架能否配合空洞分割，使维数提升的渐近系数达到一。怀特在命题八点二中给出达到这一门槛的构造所须满足的支撑集分割条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Patrick White"
+        ],
+        "locator": "Section Eight, page eight, definition of a skeleton construction, and page nine, Remark Eight dot Three, the threshold equality.",
+        "path": "README.md",
+        "prior_credit": "Patrick White posed the skeleton construction question and proved partial bounds in Section Eight. Proposition Eight dot Two applies the partition bound of Noga Alon, Tom Bohman, Ron Holzman and Daniel J. Kleitman.",
+        "revision": "1053f3994c2a40ff31d59dbab52109650503e0d5",
+        "sha256": "a42295cc81fccc82b7aa2d06633aa573634aee864f5f68d6c614d059bef6d8a6"
+      },
+      "state": "preparing",
+      "target_digest": "ec90b5ff13a20dad27cfab79d78a06dd97a8acd79376c88f7fcdfc8a216f961c"
+    }
+  }
 }
